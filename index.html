@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VelociType — Typing Speed Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" fill="var(--accent)"/>
+        </svg>
+        <span>Veloci<em>Type</em></span>
+      </div>
+      <nav class="modes" id="modes">
+        <button class="mode-btn" data-time="15">15s</button>
+        <button class="mode-btn active" data-time="30">30s</button>
+        <button class="mode-btn" data-time="60">60s</button>
+      </nav>
+    </header>
+
+    <main class="stage">
+      <!-- live stats bar -->
+      <div class="livebar" id="livebar">
+        <div class="live-stat"><span class="live-num" id="liveWpm">0</span><span class="live-label">wpm</span></div>
+        <div class="live-stat"><span class="live-num" id="liveAcc">100</span><span class="live-label">acc %</span></div>
+        <div class="live-stat timer"><span class="live-num" id="liveTime">30</span><span class="live-label">sec</span></div>
+      </div>
+
+      <!-- typing area -->
+      <section class="test" id="testScreen">
+        <div class="words-wrap">
+          <div class="words" id="words" tabindex="0"></div>
+          <div class="caret" id="caret"></div>
+        </div>
+        <p class="hint" id="hint">start typing to begin &nbsp;·&nbsp; <kbd>Tab</kbd> restarts</p>
+      </section>
+
+      <!-- results -->
+      <section class="results hidden" id="resultsScreen">
+        <div class="results-grid">
+          <div class="big-stat">
+            <span class="big-num" id="resWpm">0</span>
+            <span class="big-label">wpm</span>
+          </div>
+          <div class="big-stat">
+            <span class="big-num" id="resAcc">0<i>%</i></span>
+            <span class="big-label">accuracy</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart" width="640" height="180"></canvas>
+          </div>
+          <div class="small-stats">
+            <div class="small-stat"><span id="resRaw">0</span><label>raw wpm</label></div>
+            <div class="small-stat"><span id="resChars">0/0</span><label>chars ok/bad</label></div>
+            <div class="small-stat"><span id="resConsist">0%</span><label>consistency</label></div>
+            <div class="small-stat"><span id="resBest">0</span><label>best wpm</label></div>
+          </div>
+        </div>
+        <button class="restart-btn" id="restartBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
+          </svg>
+          next test
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>built with vanilla js · no frameworks</span>
+      <span id="pbLine"></span>
+    </footer>
+  </div>
+
+  <input id="ghost" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="typing input" />
+  <script src="app.js"></script>
+</body>
+</html>
