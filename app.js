@@ -1,42 +1,42 @@
 /* VelociType — typing speed test. Vanilla JS, no dependencies. */
 
 const SENTENCES = [
-  "the quick brown fox jumps over the lazy dog",
-  "she left the window open so the rain could talk to her",
-  "nobody remembers who parked the boat on the roof",
-  "the coffee went cold while he argued with the printer",
-  "every map in the glovebox leads to a place that closed years ago",
-  "the cat treats the keyboard like it owes her money",
-  "we planted tomatoes and somehow grew a small jungle",
-  "his handwriting looks like a seismograph during an earthquake",
-  "the elevator music followed me home and now it lives here",
-  "you can't rush a good sandwich and everyone knows it",
-  "the library smells like dust and quiet ambition",
-  "my neighbor waves at planes like they might wave back",
-  "the last slice of pizza is a test of character",
-  "a wrong turn in autumn is still a beautiful drive",
-  "the wifi goes out exactly when the movie gets good",
-  "grandpa swears the fish was twice the size of the boat",
-  "monday arrived uninvited and stayed the whole week",
-  "the vending machine ate my dollar and my dignity",
-  "somewhere a sock is living its best life without its pair",
-  "the thunder rolled in like it had something to prove",
-  "her playlist can turn a traffic jam into a concert",
-  "the recipe said simmer gently so naturally i walked away",
-  "old keys collect in drawers waiting for doors that no longer exist",
-  "the moon looked close enough to borrow sugar from",
-  "typing fast feels like magic until you hit the wrong key",
-  "the dog barks at the mailman like it's a rivalry for the ages",
-  "we agreed to split the fries and then war broke out",
-  "the museum guard knows every painting by its first name",
-  "morning fog makes the whole town look unfinished",
-  "his excuse was so creative we almost gave him extra credit",
-  "the shopping cart with the squeaky wheel always finds me",
-  "a good chair is worth more than a bad throne",
-  "the stars came out early like they had front row seats",
-  "someone taught the parrot sarcasm and now there's no peace",
-  "the road trip really starts when the snacks are opened",
-  "winter promised snow and delivered three months of gray",
+  "The quick brown fox jumps over the lazy dog.",
+  "She left the window open so the rain could talk to her.",
+  "Nobody remembers who parked the boat on the roof.",
+  "The coffee went cold while he argued with the printer.",
+  "Every map in the glovebox leads to a place that closed years ago.",
+  "The cat treats the keyboard like it owes her money.",
+  "We planted tomatoes and somehow grew a small jungle.",
+  "His handwriting looks like a seismograph during an earthquake.",
+  "The elevator music followed me home and now it lives here.",
+  "You can't rush a good sandwich and everyone knows it.",
+  "The library smells like dust and quiet ambition.",
+  "My neighbor waves at planes like they might wave back.",
+  "The last slice of pizza is a test of character.",
+  "A wrong turn in autumn is still a beautiful drive.",
+  "The wifi goes out exactly when the movie gets good.",
+  "Grandpa swears the fish was twice the size of the boat!",
+  "Monday arrived uninvited and stayed the whole week.",
+  "The vending machine ate my dollar and my dignity!",
+  "Somewhere a sock is living its best life without its pair.",
+  "The thunder rolled in like it had something to prove.",
+  "Her playlist can turn a traffic jam into a concert.",
+  "The recipe said simmer gently so naturally I walked away.",
+  "Old keys collect in drawers waiting for doors that no longer exist.",
+  "The moon looked close enough to borrow sugar from.",
+  "Typing fast feels like magic until you hit the wrong key.",
+  "The dog barks at the mailman like it's a rivalry for the ages.",
+  "We agreed to split the fries and then war broke out!",
+  "The museum guard knows every painting by its first name.",
+  "Morning fog makes the whole town look unfinished.",
+  "His excuse was so creative we almost gave him extra credit.",
+  "The shopping cart with the squeaky wheel always finds me.",
+  "A good chair is worth more than a bad throne.",
+  "The stars came out early like they had front row seats.",
+  "Someone taught the parrot sarcasm and now there's no peace.",
+  "The road trip really starts when the snacks are opened.",
+  "Winter promised snow and delivered three months of gray.",
 ];
 
 // ---------- dom ----------
@@ -234,8 +234,8 @@ function drawChart(data) {
 
   // area fill
   const grad = ctx.createLinearGradient(0, padT, 0, H - padB);
-  grad.addColorStop(0, "rgba(251,191,36,0.28)");
-  grad.addColorStop(1, "rgba(251,191,36,0)");
+  grad.addColorStop(0, "rgba(74,222,128,0.28)");
+  grad.addColorStop(1, "rgba(74,222,128,0)");
   ctx.beginPath();
   data.forEach((v, i) => (i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(0), y(v))));
   ctx.lineTo(x(data.length - 1), H - padB); ctx.lineTo(x(0), H - padB); ctx.closePath();
@@ -244,11 +244,11 @@ function drawChart(data) {
   // line
   ctx.beginPath();
   data.forEach((v, i) => (i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(0), y(v))));
-  ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.5;
+  ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 2.5;
   ctx.lineJoin = "round"; ctx.stroke();
 
   // dots
-  ctx.fillStyle = "#fbbf24";
+  ctx.fillStyle = "#4ade80";
   data.forEach((v, i) => { ctx.beginPath(); ctx.arc(x(i), y(v), 3, 0, 7); ctx.fill(); });
 }
 
