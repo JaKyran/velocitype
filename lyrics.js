@@ -7,10 +7,10 @@
  * glaive / bladee lines of your choosing.
  */
 const LYRICS = [
-  "paste a line from a glaive song here",
-  "and another line right here",
-  "each string in this list is one lyric line",
-  "the test shuffles them and strings them together",
-  "put as many as you want the more the better",
-  "open lyrics.js to edit this list",
+  "Yeah, you look so pretty in that dress, but I'd look better",
+  "I gave you everything I ever had, even my sweater",
+  "My mood is always shitty like North Carolina weather",
+  "Saying that you better than my ex, but have you met her?",
+  "There's this girl named Astrid, never knows what's happening",
+  "She does whatever all her friends want to, that's without asking",
 ];
