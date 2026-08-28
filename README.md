@@ -6,7 +6,7 @@ A fast, minimal **typing speed test** built with vanilla HTML/CSS/JS — no fram
 
 - **Live stats** — WPM, accuracy, and countdown update every second while you type
 - **Three modes** — 15s / 30s / 60s tests
-- **Lyrics mode** — type your favorite song lyrics instead of random words; edit `lyrics.js` and paste in any lines you want (they're auto-lowercased and cleaned)
+- **Lyrics mode** — type your favorite song's lyrics in order, like typing out the song; edit `lyrics.js` and paste in any lines you want (they're auto-lowercased and cleaned)
 - **Per-character feedback** — correct chars light up, mistakes are underlined in red; full backspace support
 - **Smooth caret** — animated caret that follows your typing, with auto-scrolling lines
 - **Results screen** — net WPM, raw WPM, accuracy, consistency score, and a canvas-drawn WPM-over-time chart

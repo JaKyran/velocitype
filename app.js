@@ -41,15 +41,10 @@ function generate() {
   let picked = [];
   const lines = source === "lyrics" ? lyricLines() : [];
   if (lines.length) {
+    // the song, in order, repeated from the top if it's shorter than the test
     while (picked.length < count) {
-      // shuffle the lines, then take words until we have enough
-      const order = [...lines].sort(() => Math.random() - 0.5);
-      for (const line of order) {
-        picked.push(...line.split(" "));
-        if (picked.length >= count) break;
-      }
+      for (const line of lines) picked.push(...line.split(" "));
     }
-    picked = picked.slice(0, count);
   } else {
     for (let i = 0; i < count; i++) {
       let w = WORDS[(Math.random() * WORDS.length) | 0];
