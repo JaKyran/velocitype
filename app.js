@@ -1,8 +1,43 @@
 /* VelociType — typing speed test. Vanilla JS, no dependencies. */
 
-const WORDS = (
-  "the of and to in is you that it he was for on are as with his they at be this have from or one had by word but not what all were we when your can said there use an each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who oil its now find long down day did get come made may part over new sound take only little work know place year live me back give most very after thing our just name good sentence man think say great where help through much before line right too mean old any same tell boy follow came want show also around form three small set put end does another well large must big even such because turn here why ask went men read need land different home us move try kind hand picture again change off play spell air away animal house point page letter mother answer found study still learn should world high every near add food between own below country plant last school father keep tree never start city earth eye light thought head under story saw left few while along might close something seem next hard open example begin life always those both paper together got group often run"
-).split(" ");
+const SENTENCES = [
+  "the quick brown fox jumps over the lazy dog",
+  "she left the window open so the rain could talk to her",
+  "nobody remembers who parked the boat on the roof",
+  "the coffee went cold while he argued with the printer",
+  "every map in the glovebox leads to a place that closed years ago",
+  "the cat treats the keyboard like it owes her money",
+  "we planted tomatoes and somehow grew a small jungle",
+  "his handwriting looks like a seismograph during an earthquake",
+  "the elevator music followed me home and now it lives here",
+  "you can't rush a good sandwich and everyone knows it",
+  "the library smells like dust and quiet ambition",
+  "my neighbor waves at planes like they might wave back",
+  "the last slice of pizza is a test of character",
+  "a wrong turn in autumn is still a beautiful drive",
+  "the wifi goes out exactly when the movie gets good",
+  "grandpa swears the fish was twice the size of the boat",
+  "monday arrived uninvited and stayed the whole week",
+  "the vending machine ate my dollar and my dignity",
+  "somewhere a sock is living its best life without its pair",
+  "the thunder rolled in like it had something to prove",
+  "her playlist can turn a traffic jam into a concert",
+  "the recipe said simmer gently so naturally i walked away",
+  "old keys collect in drawers waiting for doors that no longer exist",
+  "the moon looked close enough to borrow sugar from",
+  "typing fast feels like magic until you hit the wrong key",
+  "the dog barks at the mailman like it's a rivalry for the ages",
+  "we agreed to split the fries and then war broke out",
+  "the museum guard knows every painting by its first name",
+  "morning fog makes the whole town look unfinished",
+  "his excuse was so creative we almost gave him extra credit",
+  "the shopping cart with the squeaky wheel always finds me",
+  "a good chair is worth more than a bad throne",
+  "the stars came out early like they had front row seats",
+  "someone taught the parrot sarcasm and now there's no peace",
+  "the road trip really starts when the snacks are opened",
+  "winter promised snow and delivered three months of gray",
+];
 
 // ---------- dom ----------
 const $ = (id) => document.getElementById(id);
@@ -12,7 +47,6 @@ const livebar = $("livebar"), testScreen = $("testScreen"), resultsScreen = $("r
 
 // ---------- state ----------
 let duration = 30;
-let source = "lyrics"; // "words" | "lyrics"
 let chars = [];        // flat list of span elements
 let target = "";       // the full string to type
 let pos = 0;           // current index into target
@@ -22,34 +56,15 @@ let correct = 0, errors = 0;
 let samples = [];      // wpm per second, for the chart
 
 // ---------- test setup ----------
-function cleanLine(line) {
-  return line
-    .toLowerCase()
-    .replace(/[‘’]/g, "'")
-    .replace(/[^a-z0-9' ]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function lyricLines() {
-  if (typeof LYRICS === "undefined") return [];
-  return LYRICS.map(cleanLine).filter(Boolean);
-}
-
 function generate() {
   const count = duration * 4 + 40; // more than anyone can type
-  let picked = [];
-  const lines = source === "lyrics" ? lyricLines() : [];
-  if (lines.length) {
-    // the song, in order, repeated from the top if it's shorter than the test
-    while (picked.length < count) {
-      for (const line of lines) picked.push(...line.split(" "));
-    }
-  } else {
-    for (let i = 0; i < count; i++) {
-      let w = WORDS[(Math.random() * WORDS.length) | 0];
-      if (picked.length && w === picked[picked.length - 1]) { i--; continue; }
-      picked.push(w);
+  const picked = [];
+  // shuffle the sentence bank, then take whole sentences until we have enough
+  while (picked.length < count) {
+    const order = [...SENTENCES].sort(() => Math.random() - 0.5);
+    for (const s of order) {
+      picked.push(...s.split(" "));
+      if (picked.length >= count) break;
     }
   }
   target = picked.join(" ");
@@ -248,13 +263,6 @@ document.getElementById("modes").addEventListener("click", (e) => {
   if (!btn) return;
   document.querySelectorAll("#modes .mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
   duration = +btn.dataset.time;
-  reset();
-});
-document.getElementById("sources").addEventListener("click", (e) => {
-  const btn = e.target.closest(".mode-btn");
-  if (!btn) return;
-  document.querySelectorAll("#sources .mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
-  source = btn.dataset.source;
   reset();
 });
 $("restartBtn").addEventListener("click", reset);
