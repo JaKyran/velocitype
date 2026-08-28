@@ -17,11 +17,17 @@
         </svg>
         <span>Veloci<em>Type</em></span>
       </div>
-      <nav class="modes" id="modes">
-        <button class="mode-btn" data-time="15">15s</button>
-        <button class="mode-btn active" data-time="30">30s</button>
-        <button class="mode-btn" data-time="60">60s</button>
-      </nav>
+      <div class="header-controls">
+        <nav class="modes" id="sources">
+          <button class="mode-btn" data-source="words">words</button>
+          <button class="mode-btn active" data-source="lyrics">lyrics</button>
+        </nav>
+        <nav class="modes" id="modes">
+          <button class="mode-btn" data-time="15">15s</button>
+          <button class="mode-btn active" data-time="30">30s</button>
+          <button class="mode-btn" data-time="60">60s</button>
+        </nav>
+      </div>
     </header>
 
     <main class="stage">
@@ -78,6 +84,7 @@
   </div>
 
   <input id="ghost" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="typing input" />
+  <script src="lyrics.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

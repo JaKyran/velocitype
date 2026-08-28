@@ -12,6 +12,7 @@ const livebar = $("livebar"), testScreen = $("testScreen"), resultsScreen = $("r
 
 // ---------- state ----------
 let duration = 30;
+let source = "lyrics"; // "words" | "lyrics"
 let chars = [];        // flat list of span elements
 let target = "";       // the full string to type
 let pos = 0;           // current index into target
@@ -21,13 +22,40 @@ let correct = 0, errors = 0;
 let samples = [];      // wpm per second, for the chart
 
 // ---------- test setup ----------
+function cleanLine(line) {
+  return line
+    .toLowerCase()
+    .replace(/[‘’]/g, "'")
+    .replace(/[^a-z0-9' ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function lyricLines() {
+  if (typeof LYRICS === "undefined") return [];
+  return LYRICS.map(cleanLine).filter(Boolean);
+}
+
 function generate() {
   const count = duration * 4 + 40; // more than anyone can type
-  const picked = [];
-  for (let i = 0; i < count; i++) {
-    let w = WORDS[(Math.random() * WORDS.length) | 0];
-    if (picked.length && w === picked[picked.length - 1]) { i--; continue; }
-    picked.push(w);
+  let picked = [];
+  const lines = source === "lyrics" ? lyricLines() : [];
+  if (lines.length) {
+    while (picked.length < count) {
+      // shuffle the lines, then take words until we have enough
+      const order = [...lines].sort(() => Math.random() - 0.5);
+      for (const line of order) {
+        picked.push(...line.split(" "));
+        if (picked.length >= count) break;
+      }
+    }
+    picked = picked.slice(0, count);
+  } else {
+    for (let i = 0; i < count; i++) {
+      let w = WORDS[(Math.random() * WORDS.length) | 0];
+      if (picked.length && w === picked[picked.length - 1]) { i--; continue; }
+      picked.push(w);
+    }
   }
   target = picked.join(" ");
   wordsEl.innerHTML = picked
@@ -223,8 +251,15 @@ function updatePbLine() {
 document.getElementById("modes").addEventListener("click", (e) => {
   const btn = e.target.closest(".mode-btn");
   if (!btn) return;
-  document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
+  document.querySelectorAll("#modes .mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
   duration = +btn.dataset.time;
+  reset();
+});
+document.getElementById("sources").addEventListener("click", (e) => {
+  const btn = e.target.closest(".mode-btn");
+  if (!btn) return;
+  document.querySelectorAll("#sources .mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
+  source = btn.dataset.source;
   reset();
 });
 $("restartBtn").addEventListener("click", reset);
